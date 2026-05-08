@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>RefTrade - Sàn chéo ref</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f5f7fa; padding: 0; margin: 0; color: #333; }
+    .container { max-width: 500px; margin: auto; padding: 15px; }
+    .header { background: #0088cc; color: white; padding: 15px; text-align: center; font-size: 20px; font-weight: bold; }
+    .card { background: white; border-radius: 10px; padding: 15px; margin: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    input, textarea, button { width: 100%; padding: 10px; margin: 5px 0; border-radius: 8px; border: 1px solid #ddd; box-sizing: border-box; font-size: 16px; }
+    button { background: #0088cc; color: white; border: none; font-weight: bold; cursor: pointer; }
+    button:hover { background: #006699; }
+    .badge { background: #eee; padding: 2px 8px; border-radius: 15px; font-size: 12px; margin: 0 3px; }
+    .ref-item { border-bottom: 1px solid #eee; padding: 10px 0; display: flex; justify-content: space-between; align-items: center; }
+    .ref-item a { color: #0088cc; text-decoration: none; }
+    .stars { color: gold; }
+  </style>
+</head>
+<body>
+  <div class="header">🔄 RefTrade - Sàn chéo ref</div>
+  <div class="container">
+    <!-- Form đăng ký link ref -->
+    <div class="card">
+      <h3>📌 Đăng link ref của bạn</h3>
+      <input type="url" id="refLink" placeholder="https://t.me/xxx_bot?start=ref123" required>
+      <textarea id="desc" placeholder="Mô tả ngắn..." rows="2"></textarea>
+      <button onclick="submitRef()">Đăng ký</button>
+      <p id="submitMsg" style="color: green;"></p>
+    </div>
+
+    <!-- Danh sách link ref -->
+    <div class="card">
+      <h3>📋 Danh sách ref đang chờ chéo</h3>
+      <input type="text" id="searchBox" placeholder="🔍 Tìm kiếm..." oninput="filterList()">
+      <div id="refList">
+        <!-- Danh sách mẫu (sẽ thay bằng dữ liệu thật sau) -->
+        <div class="ref-item">
+          <div>
+            <strong>User A</strong> <span class="badge">⭐ 4.5</span><br>
+            <a href="https://t.me/bot1?start=ref123" target="_blank">Săn xu miễn phí</a>
+          </div>
+          <button style="width: auto; padding: 5px 10px;" onclick="alert('Đã gửi yêu cầu chéo!')">Chéo</button>
+        </div>
+        <div class="ref-item">
+          <div>
+            <strong>User B</strong> <span class="badge">⭐ 3.8</span><br>
+            <a href="https://t.me/bot2?start=ref456" target="_blank">Airdrop hot</a>
+          </div>
+          <button style="width: auto; padding: 5px 10px;" onclick="alert('Đã gửi yêu cầu chéo!')">Chéo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thông tin tài khoản Telegram -->
+    <div class="card">
+      <p>👤 <span id="telegramUser">Đang tải...</span></p>
+    </div>
+  </div>
+
+  <!-- Telegram SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    Telegram.WebApp.ready();
+    const user = Telegram.WebApp.initDataUnsafe?.user;
+    if (user) {
+      document.getElementById('telegramUser').textContent = `Xin chào, ${user.first_name} (@${user.username || 'không có username'})`;
+    }
+
+    // Chức năng submit (demo, sau sẽ gửi lên Google Sheets)
+    function submitRef() {
+      const link = document.getElementById('refLink').value;
+      const desc = document.getElementById('desc').value;
+      if (!link) {
+        alert('Vui lòng nhập link ref!');
+        return;
+      }
+      document.getElementById('submitMsg').textContent = 'Đã gửi thành công! (chưa lưu thật)';
+      // TODO: gửi dữ liệu lên backend (Google Apps Script)
+    }
+
+    function filterList() {
+      const search = document.getElementById('searchBox').value.toLowerCase();
+      const items = document.querySelectorAll('.ref-item');
+      items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(search) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
